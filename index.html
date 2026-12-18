@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Garage — Realistic Entry & Exit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Smart Garage — Realistic Entry &amp; Exit</h1>
+      <span id="statusBadge" class="badge">Status: On Road</span>
+    </header>
+
+    <section class="stage">
+      <svg id="scene" viewBox="0 0 920 410" role="img" aria-label="Realistic garage and traffic simulation">
+        <defs>
+          <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#202733" />
+            <stop offset="100%" stop-color="#121720" />
+          </linearGradient>
+          <linearGradient id="brickWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155" />
+            <stop offset="100%" stop-color="#1e293b" />
+          </linearGradient>
+          <linearGradient id="garageInterior" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090d16" />
+            <stop offset="100%" stop-color="#172030" />
+          </linearGradient>
+          <linearGradient id="heroCarPaint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="55%" stop-color="#0284c7" />
+            <stop offset="100%" stop-color="#0c4a6e" />
+          </linearGradient>
+          <linearGradient id="silverCarPaint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="redCarPaint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f87171" />
+            <stop offset="100%" stop-color="#b91c1c" />
+          </linearGradient>
+          <linearGradient id="shutterMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1" />
+            <stop offset="50%" stop-color="#94a3b8" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="headlightCone" x1="1" y1="0.5" x2="0" y2="0.5">
+            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#fef9c3" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant City Silhouette -->
+        <g fill="#121e30" opacity="0.75">
+          <rect x="30" y="130" width="52" height="100" rx="3" />
+          <rect x="92" y="105" width="64" height="125" rx="3" />
+          <rect x="168" y="145" width="48" height="85" rx="3" />
+          <rect x="228" y="118" width="58" height="112" rx="3" />
+          <rect x="298" y="150" width="46" height="80" rx="3" />
+        </g>
+
+        <!-- Sidewalk / Curb -->
+        <rect x="0" y="224" width="920" height="10" fill="#334155" />
+        <line x1="0" y1="224" x2="920" y2="224" stroke="#64748b" stroke-width="1.5" />
+
+        <!-- Road & Garage Apron -->
+        <rect x="0" y="234" width="920" height="176" fill="url(#asphalt)" />
+        <line x1="0" y1="286" x2="920" y2="286" stroke="#facc15" stroke-width="3" stroke-dasharray="24 18" opacity="0.85" />
+        <line x1="0" y1="348" x2="920" y2="348" stroke="#475569" stroke-width="2" />
+
+        <!-- Background Traffic Cars on Road -->
+        <g id="trafficLayer">
+          <!-- Traffic Car 1 (Silver Sedan moving right) -->
+          <g id="trafficCar1" transform="translate(80, 0)">
+            <ellipse cx="95" cy="316" rx="68" ry="5" fill="#000" opacity="0.45" />
+            <path d="M32,302 L37,285 Q40,280 48,280 L72,280 L90,262 Q94,259 102,259 L134,259 Q141,259 146,264 L162,280 L172,282 Q178,284 178,292 L178,304 L32,304 Z"
+                  fill="url(#silverCarPaint)" stroke="#e2e8f0" stroke-width="1" />
+            <path d="M78,280 L93,264 L112,264 L112,280 Z" fill="#0f172a" />
+            <path d="M116,280 L116,264 L133,264 L145,280 Z" fill="#0f172a" />
+            <circle cx="64" cy="304" r="13" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <circle cx="64" cy="304" r="6" fill="#cbd5e1" />
+            <circle cx="146" cy="304" r="13" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <circle cx="146" cy="304" r="6" fill="#cbd5e1" />
+          </g>
+
+          <!-- Traffic Car 2 (Red Hatchback moving left) -->
+          <g id="trafficCar2" transform="translate(520, 0)">
+            <ellipse cx="95" cy="372" rx="66" ry="5" fill="#000" opacity="0.45" />
+            <path d="M30,358 L30,346 Q30,340 38,340 L50,338 L66,318 Q71,314 78,314 L118,314 Q125,314 130,319 L146,338 L162,338 Q170,338 173,345 L178,358 L30,358 Z"
+                  fill="url(#redCarPaint)" stroke="#fecaca" stroke-width="1" />
+            <path d="M56,338 L71,319 L98,319 L98,338 Z" fill="#0f172a" />
+            <path d="M103,338 L103,319 L124,319 L139,338 Z" fill="#0f172a" />
+            <circle cx="62" cy="358" r="13" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <circle cx="62" cy="358" r="6" fill="#e2e8f0" />
+            <circle cx="144" cy="358" r="13" fill="#0f172a" stroke="#475569" stroke-width="2" />
+            <circle cx="144" cy="358" r="6" fill="#e2e8f0" />
+          </g>
+        </g>
+
+        <!-- Garage Back Wall & Interior Bay -->
+        <g id="garageBack">
+          <polygon points="585,84 745,28 905,84 905,100 585,100" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <rect x="698" y="52" width="94" height="22" rx="4" fill="#0b1220" stroke="#38bdf8" stroke-width="1" />
+          <text x="745" y="67" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">GARAGE</text>
+
+          <!-- Outer Wall with Doorway Cutout -->
+          <rect x="598" y="100" width="28" height="134" fill="url(#brickWall)" stroke="#475569" stroke-width="1.5" />
+          <rect x="862" y="100" width="30" height="134" fill="url(#brickWall)" stroke="#475569" stroke-width="1.5" />
+          <rect x="626" y="100" width="236" height="18" fill="url(#brickWall)" stroke="#475569" stroke-width="1.5" />
+
+          <!-- Garage Interior Bay -->
+          <rect x="626" y="118" width="236" height="116" fill="url(#garageInterior)" />
+          <rect id="garageLightBar" x="688" y="118" width="114" height="5" fill="#334155" opacity="0.5" />
+          <polygon id="garageLightBeam" points="688,123 802,123 856,234 634,234" fill="#fef08a" opacity="0" />
+          <rect x="798" y="224" width="36" height="10" rx="2" fill="#eab308" />
+
+          <!-- Traffic Light Post -->
+          <rect x="562" y="122" width="20" height="44" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+          <circle id="sigRed" cx="572" cy="135" r="6" fill="#ef4444" />
+          <circle id="sigGreen" cx="572" cy="153" r="6" fill="#1e293b" />
+          <rect x="569" y="166" width="6" height="68" fill="#334155" />
+        </g>
+
+        <!-- Hero Car -->
+        <g id="heroCar">
+          <ellipse cx="145" cy="236" rx="88" ry="6.5" fill="#000" opacity="0.55" />
+          <polygon id="headBeam" points="228,208 365,190 365,234 228,218" fill="url(#headlightCone)" opacity="1" />
+
+          <path d="M54,218 L60,196 Q64,188 76,188 L104,188 L126,165 Q132,160 142,160 L184,160 Q194,160 200,166 L220,188 L230,190 Q238,192 238,204 L238,220 L54,220 Z"
+                fill="url(#heroCarPaint)" stroke="#e0f2fe" stroke-width="1.4" />
+
+          <path d="M111,188 L130,168 L153,168 L153,188 Z" fill="#0f172a" opacity="0.92" />
+          <path d="M158,188 L158,168 L181,168 L197,188 Z" fill="#0f172a" opacity="0.92" />
+
+          <line x1="62" y1="204" x2="232" y2="204" stroke="#0c4a6e" stroke-width="1.5" opacity="0.65" />
+          <rect id="headLamp" x="229" y="198" width="8" height="8" rx="2" fill="#fef08a" />
+          <rect id="tailLamp" x="54" y="197" width="6" height="9" rx="2" fill="#f87171" />
+
+          <g id="heroWheelBack">
+            <circle cx="96" cy="220" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+            <circle cx="96" cy="220" r="10" fill="#cbd5e1" />
+            <circle cx="96" cy="220" r="3.5" fill="#1e293b" />
+            <line x1="96" y1="210" x2="96" y2="230" stroke="#1e293b" stroke-width="2" />
+            <line x1="86" y1="220" x2="106" y2="220" stroke="#1e293b" stroke-width="2" />
+          </g>
+
+          <g id="heroWheelFront">
+            <circle cx="198" cy="220" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+            <circle cx="198" cy="220" r="10" fill="#cbd5e1" />
+            <circle cx="198" cy="220" r="3.5" fill="#1e293b" />
+            <line x1="198" y1="210" x2="198" y2="230" stroke="#1e293b" stroke-width="2" />
+            <line x1="188" y1="220" x2="208" y2="220" stroke="#1e293b" stroke-width="2" />
+          </g>
+        </g>
+
+        <!-- Solid Rolling Shutter Door (Covers Car Completely When Closed) -->
+        <g id="doorGroup">
+          <rect id="doorPanel" x="626" y="118" width="236" height="116" fill="url(#shutterMetal)" stroke="#e2e8f0" stroke-width="1.5" />
+          <line id="slat1" x1="630" y1="147" x2="858" y2="147" stroke="#334155" stroke-width="2" />
+          <line id="slat2" x1="630" y1="176" x2="858" y2="176" stroke="#334155" stroke-width="2" />
+          <line id="slat3" x1="630" y1="205" x2="858" y2="205" stroke="#334155" stroke-width="2" />
+        </g>
+
+        <!-- Entry Barrier Gate -->
+        <g id="barrier">
+          <rect x="506" y="178" width="20" height="56" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+          <rect x="509" y="184" width="14" height="8" rx="2" fill="#38bdf8" />
+          <g id="barrierArm">
+            <rect x="414" y="183" width="102" height="7" rx="3" fill="#f8fafc" />
+            <rect x="432" y="183" width="14" height="7" fill="#ef4444" />
+            <rect x="462" y="183" width="14" height="7" fill="#ef4444" />
+            <rect x="492" y="183" width="14" height="7" fill="#ef4444" />
+            <circle cx="516" cy="186.5" r="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="controls">
+      <div class="box">
+        <h3>Garage Simulation</h3>
+        <div class="btns">
+          <button class="go" onclick="startSim('enter')">Enter &amp; Lock</button>
+          <button class="warn" onclick="startSim('exit')">Open &amp; Exit</button>
+          <button class="reset" onclick="resetAll()">Reset</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Car &amp; Lights</h3>
+        <div class="btns">
+          <button onclick="stepCar(20)">Drive</button>
+          <button onclick="stepCar(-20)">Reverse</button>
+          <button onclick="toggleLights()">Lights</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Gate &amp; Garage Door</h3>
+        <div class="btns">
+          <button onclick="setBarrier(true)">Gate Up</button>
+          <button onclick="setBarrier(false)">Gate Down</button>
+          <button onclick="setDoor(true)">Door Open</button>
+          <button onclick="setDoor(false)">Door Close</button>
+        </div>
+      </div>
+
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
